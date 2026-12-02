@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>موج‌سوار | Wave Rider</title>
+<meta name="description" content="موج‌سوار — پرواز کن، بجنگ، باغ قدرتت را بساز! یک بازی پرواز و ماجراجویی در غاری جادویی با ۱۲ مرحله.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- MAIN MENU -->
+  <section id="screen-menu" class="screen active">
+    <div class="hero">
+      <canvas id="menu-scene" width="960" height="540" aria-hidden="true"></canvas>
+      <div class="hero-text">
+        <h1 class="logo" data-i18n="title">موج‌سوار</h1>
+        <p class="logo-sub">WAVE RIDER</p>
+        <p class="tagline" data-i18n="tagline">پرواز کن، بجنگ، باغ قدرتت را بساز!</p>
+      </div>
+    </div>
+    <nav class="menu-buttons">
+      <button class="btn primary" id="btn-play" data-i18n="play">بازی</button>
+      <button class="btn" id="btn-leaderboard" data-i18n="leaderboard">جدول بهترین‌ها</button>
+      <button class="btn" id="btn-howto" data-i18n="howto">راهنمای بازی</button>
+      <button class="btn" id="btn-settings" data-i18n="settings">تنظیمات</button>
+      <button class="btn ghost" id="btn-about" data-i18n="about">درباره بازی</button>
+    </nav>
+    <p class="muted center"><span data-i18n="totalBest">مجموع بهترین امتیازها</span>: <strong id="menu-best">0</strong>
+      · <span data-i18n="starsLabel">ستاره‌ها</span>: <strong id="menu-stars">0/36</strong></p>
+  </section>
+
+  <!-- STAGE SELECT -->
+  <section id="screen-stages" class="screen">
+    <header class="screen-head">
+      <button class="btn small" data-back data-i18n="back">بازگشت</button>
+      <h2 data-i18n="stages">مرحله‌ها</h2>
+    </header>
+    <div id="stage-grid" class="stage-grid"></div>
+    <div id="stage-intro" class="card stage-intro hidden">
+      <h3 id="intro-title"></h3>
+      <p id="intro-goal"></p>
+      <p class="muted"><span data-i18n="best">بهترین رکورد</span>: <strong id="intro-best">0</strong>
+        · <span id="intro-stars"></span></p>
+      <div class="result-actions">
+        <button class="btn primary" id="btn-start-stage" data-i18n="startStage">شروع مرحله</button>
+        <button class="btn ghost" id="btn-intro-close" data-i18n="back">بازگشت</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW TO PLAY -->
+  <section id="screen-howto" class="screen">
+    <header class="screen-head">
+      <button class="btn small" data-back data-i18n="back">بازگشت</button>
+      <h2 data-i18n="howto">راهنمای بازی</h2>
+    </header>
+    <div id="howto-steps" class="howto-steps"></div>
+    <div class="card">
+      <h3 class="card-title" data-i18n="scoreTableTitle">امتیاز هر هیولا</h3>
+      <div id="howto-scores" class="score-table"></div>
+      <p class="muted" data-i18n="scoreTableNote"></p>
+    </div>
+    <div class="card">
+      <div id="howto-colors" class="color-legend"></div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="screen-settings" class="screen">
+    <header class="screen-head">
+      <button class="btn small" data-back data-i18n="back">بازگشت</button>
+      <h2 data-i18n="settings">تنظیمات</h2>
+    </header>
+    <div class="card settings-list">
+      <label class="row"><span data-i18n="language">زبان</span>
+        <select id="set-lang"><option value="fa">فارسی</option><option value="en">English</option></select>
+      </label>
+      <label class="row"><span data-i18n="sound">صدا</span>
+        <input type="checkbox" id="set-sound">
+      </label>
+      <label class="row"><span data-i18n="reduceMotion">کاهش حرکت</span>
+        <input type="checkbox" id="set-motion">
+      </label>
+      <label class="row"><span data-i18n="controlMode">شیوه کنترل پرواز</span>
+        <select id="set-control">
+          <option value="hold" data-i18n="controlHold">نگه داشتن و رها کردن</option>
+          <option value="follow" data-i18n="controlFollow">دنبال کردن نشانگر موس</option>
+        </select>
+      </label>
+      <label class="row"><span data-i18n="namePrompt">نام نمایشی (اختیاری)</span>
+        <input type="text" id="set-name" maxlength="24">
+      </label>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="screen-about" class="screen">
+    <header class="screen-head">
+      <button class="btn small" data-back data-i18n="back">بازگشت</button>
+      <h2 data-i18n="about">درباره بازی</h2>
+    </header>
+    <div class="card"><p data-i18n="aboutBody"></p></div>
+  </section>
+
+  <!-- LEADERBOARD -->
+  <section id="screen-leaderboard" class="screen">
+    <header class="screen-head">
+      <button class="btn small" data-back data-i18n="back">بازگشت</button>
+      <h2 data-i18n="leaderboard">جدول بهترین‌ها</h2>
+    </header>
+    <p class="muted" id="lb-status"></p>
+    <ol id="lb-list" class="lb-list"></ol>
+    <p class="muted" id="lb-mine"></p>
+  </section>
+
+  <!-- GAMEPLAY -->
+  <section id="screen-game" class="screen">
+    <div class="hud">
+      <div class="hud-item"><span data-i18n="score">امتیاز</span><strong id="hud-score">0</strong></div>
+      <div class="hud-item"><span data-i18n="scoreMult">ضریب امتیاز</span><strong id="hud-mult">×1.00</strong></div>
+      <div class="hud-item"><span data-i18n="combo">کمبو</span><strong id="hud-combo"></strong></div>
+      <div class="hud-item hearts"><span data-i18n="hearts">جان</span><strong id="hud-hearts"></strong></div>
+      <div class="hud-item"><span data-i18n="gems">گوهر</span><strong id="hud-gems">0</strong></div>
+      <div class="hud-item"><span data-i18n="distance">مسافت</span><strong id="hud-dist">0</strong></div>
+      <div class="hud-item"><span data-i18n="level">سطح</span><strong id="hud-level">1</strong></div>
+      <div class="hud-item"><span data-i18n="wind">باد</span><strong id="hud-wind">–</strong></div>
+      <button class="btn small" id="btn-fullscreen" data-i18n="fullscreen">تمام‌صفحه</button>
+      <button class="btn small" id="btn-pause" data-i18n="pause">توقف</button>
+    </div>
+    <div class="xpbar" aria-hidden="true"><div id="xp-fill"></div></div>
+    <div class="board-wrap">
+      <canvas id="board" width="960" height="540" aria-label="game board"></canvas>
+      <div id="hint-bubble" class="hint-bubble hidden"></div>
+      <div id="hud-announce" class="hud-announce hidden"></div>
+      <div id="pause-box" class="overlay-box hidden">
+        <h3 data-i18n="pause">توقف</h3>
+        <button class="btn primary" id="btn-resume" data-i18n="resume">ادامه بده</button>
+        <button class="btn" id="btn-restart" data-i18n="restart">از اول</button>
+        <button class="btn ghost" id="btn-quit" data-i18n="quitToMenu">منوی اصلی</button>
+      </div>
+      <div id="levelup-box" class="overlay-box hidden">
+        <h3 data-i18n="gridTitle">باغ قدرت</h3>
+        <p class="grid-header" data-i18n="gridHint">قطعه‌ها را بچین؛ هر ردیف یا ستون کامل = جایزه و قدرت بیشتر</p>
+        <div id="garden-banner" class="garden-banner hidden" role="status"></div>
+        <div id="garden-tutorial" class="garden-tutorial hidden">
+          <p data-i18n="gardenTut1">۱. یک قطعه را انتخاب کن</p>
+          <p data-i18n="gardenTut2">۲. روی خانه‌های باغ بگذارش</p>
+          <p data-i18n="gardenTut3">۳. یک ردیف یا ستون را کامل کن تا جایزه بگیری</p>
+          <button class="btn small primary" id="btn-garden-gotit" data-i18n="gotIt">فهمیدم</button>
+        </div>
+        <div id="offers" class="offers"></div>
+        <div id="rot-compare" class="rot-compare hidden">
+          <div class="rot-side"><div id="rot-cur"></div></div>
+          <div class="rot-arrow" aria-hidden="true">⟳</div>
+          <div class="rot-side"><div id="rot-next"></div><span class="rot-caption" data-i18n="rotatePreview">بعد از چرخش</span></div>
+        </div>
+        <div class="grid-actions">
+          <button class="btn small" id="btn-rotate" data-i18n="rotate">چرخش</button>
+          <button class="btn small" id="btn-discard" data-i18n="discard">نمی‌خوام — امتیازش را بده (+۳۰)</button>
+        </div>
+        <div id="garden" class="garden"></div>
+        <p id="garden-preview" class="garden-preview"></p>
+        <div id="garden-legend" class="garden-legend"></div>
+        <p class="muted small" id="garden-stats"></p>
+        <button class="btn primary" id="btn-done" data-i18n="done">تمام، ادامه بده</button>
+      </div>
+      <div id="result-box" class="overlay-box hidden">
+        <h3 id="result-title"></h3>
+        <p id="result-cause" class="muted hidden"></p>
+        <p id="result-stars" class="result-stars"></p>
+        <p id="result-newbest" class="newbest hidden" data-i18n="newBest">رکورد جدید!</p>
+        <div id="result-breakdown" class="result-breakdown"></div>
+        <p id="result-stats"></p>
+        <p id="result-verify" class="muted"></p>
+        <div class="result-actions">
+          <button class="btn primary hidden" id="btn-result-next" data-i18n="nextStage">مرحله بعد</button>
+          <button class="btn primary" id="btn-result-retry" data-i18n="retryStage">دوباره همین مرحله</button>
+          <button class="btn" id="btn-result-stages" data-i18n="toStages">مرحله‌ها</button>
+          <button class="btn ghost" id="btn-result-menu" data-i18n="quitToMenu">منوی اصلی</button>
+        </div>
+      </div>
+    </div>
+    <p class="muted center" id="game-mode-label"></p>
+  </section>
+
+</div>
+<script type="module" src="js/ui.js"></script>
+</body>
+</html>
