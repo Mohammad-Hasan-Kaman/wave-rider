@@ -1,5 +1,9 @@
 # موج‌سوار | WAVE RIDER
 
+![Wave Rider banner](assets/banner.jpg)
+
+Telegram channel: https://t.me/mohaka_programmer
+
 **Play it live:** https://wave-rider.mohammadhasankaman-xwoyo.arvanedge.ir/
 
 A browser flying-adventure game built for the ArvanCloud **Game On Edge**
@@ -23,6 +27,51 @@ of cute monsters — then spend their gems on a garden of power blocks.
    reward. Blocks can be rotated before placing — the garden shows a ghost
    of the rotated shape before you commit.
 
+## Features
+
+- **One-button flight** — hold to rise, release to fall; heavy momentum
+  physics with real rise/fall accelerations, weak damping and high speed
+  caps, so control is about timing, not tapping.
+- **12 stages** with rising speed, denser spawns, new monster types,
+  narrower caves, more pillars and stronger wind — and a boss guarding the
+  finish of stages 4, 8 and 12.
+- **Wind gusts** — deterministic wind bands push the orb up or down,
+  flipping direction every band, always capped below the fall
+  acceleration, so the wind can slow a descent to a hover but never trap
+  the orb against a wall.
+- **Surges** — twice per stage, at 30% and again at 75% of its length, a
+  denser monster wave arrives with a pillar cluster and a warning banner.
+- **Power Garden** — a 6×6 block puzzle that powers the run: five colour
+  families, line clears, family rewards, rotation with ghost preview.
+- **Deterministic scoring** — one formula, identical on client and server;
+  the result card breaks the total into five lines that always sum to it.
+- **Verified scores** — every online score is replayed and recomputed on
+  ArvanCloud Edge before it is accepted (see *Anti-cheat* below).
+- **Leaderboards** — per-stage boards (best per player) plus a global
+  board that sums each player's best score on every stage.
+- **No install, no account, no personal data.** Desktop, tablet and mobile.
+- **UI in Persian (RTL, default) and English (LTR).**
+- **Fully playable offline**; online, scores are verified at the edge.
+- **Synthesised sound effects** (WebAudio, no audio files).
+- **63 automated tests** (`node:test`), including bots that play the game
+  end to end.
+
+## Screenshots
+
+Real captures from the live game.
+
+| Main menu | Stage select |
+|---|---|
+| ![Main menu](assets/screenshots/menu.png) | ![Stage select](assets/screenshots/stages.png) |
+
+| Flying through the cave | Power Garden (level-up) |
+|---|---|
+| ![Gameplay](assets/screenshots/gameplay.png) | ![Power Garden](assets/screenshots/power-garden.png) |
+
+| Stage clear — 3 stars |
+|---|
+| ![Stage clear](assets/screenshots/result.png) |
+
 ## Stages
 
 The main mode is **12 stages**, each harder than the last (faster scroll,
@@ -37,6 +86,21 @@ Winning a stage unlocks the next one and earns **1–3 stars** (2 stars from
 button after a win (on stage 12 it offers a replay instead). Progress, best
 scores and stars persist in `localStorage`. There is no endless mode and no
 daily challenge.
+
+| # | Stage | Target | Distance | Time cap | Wind | Boss |
+|---|---|---|---|---|---|---|
+| 1 | Calm Cave — غار آرام | 665 | 850 m | ~85 s | 0.05 | — |
+| 2 | Wind Tunnel — تونل باد | 1,610 | 1,134 m | ~104 s | 0.08 | — |
+| 3 | Sharp Turns — پیچ‌های تند | 1,260 | 1,417 m | ~123 s | 0.14 | — |
+| 4 | Waking Pillars — ستون‌های بیدار | 1,400 | 1,701 m | ~142 s | 0.18 | **Boss** |
+| 5 | Bat Rain — باران خفاش | 2,660 | 2,079 m | ~161 s | 0.21 | — |
+| 6 | Deep Rift — شکاف عمیق | 3,010 | 2,457 m | ~180 s | 0.24 | — |
+| 7 | Gem Storm — طوفان گوهر | 3,990 | 2,835 m | ~198 s | 0.27 | — |
+| 8 | Dark Spiral — مارپیچ تاریک | 5,670 | 3,213 m | ~217 s | 0.29 | **Boss** |
+| 9 | Gale — تندباد | 6,230 | 3,591 m | ~236 s | 0.31 | — |
+| 10 | Monster Den — لانه غول‌ها | 6,790 | 4,158 m | ~265 s | 0.33 | — |
+| 11 | Final Rush — شتاب نهایی | 7,770 | 4,725 m | ~293 s | 0.35 | — |
+| 12 | Heart of the Cave — قلب غار | 9,240 | 5,292 m | ~321 s | 0.36 | **Boss** |
 
 ### What makes a stage hard
 
@@ -68,6 +132,56 @@ daily challenge.
 | Brute | 50 | Big and tough; sometimes drops a **heart** pickup (+1 life) |
 | Boss (Final Boss) | 200 | Guards the finish of stages 4, 8 and 12; very tough, always drops a **heart** pickup |
 
+The boss has 26 HP, spawns once, 2,200 units before the finish gate, with
+a warning banner. Killing it drops a heart plus four gems and two big
+gems. A Brute drops a heart with a 35% chance.
+
+## How to play
+
+Hold to rise, release to fall — that is the whole flight control. Thread
+the cave without touching the walls or the crystal pillars, shoot the
+monsters (the firefly auto-fires at the nearest one), collect their gems,
+and reach the finish gate with at least the target score before the time
+runs out. Spend level-ups in the Power Garden to grow stronger for the
+later, faster stages.
+
+## Controls
+
+| Input | Action |
+|---|---|
+| Hold mouse / touch / `Space` | Rise |
+| Release | Fall |
+| Move the mouse (Settings → pointer-follow control) | The orb eases toward the pointer |
+| Tap a block, tap a garden cell | Place the block (level-up screen) |
+| Rotate button or `R` key | Turn the selected block — hover it first to preview the rotated shape as a ghost |
+| Skip button | Trade the selected block for +30 points |
+
+The game screen fills the whole browser viewport; a fullscreen button sits
+in the HUD. The flight is deliberately demanding (heavy momentum, wind
+gusts, narrow caves) but always fair: a collision radius smaller than the
+drawn orb, 3 hearts, a wind cap that preserves control authority, and the
+Power Garden explains itself in plain words: every block is labelled with
+its effect, hovering a placement previews any row/column it would complete
+together with the exact bonus, hovering Rotate ghosts the after-rotation
+footprint, and the first level-up shows a three-step hint that never
+appears again.
+
+## Power Garden
+
+Every level-up deals three coloured blocks. Tap a block, tap a cell on
+your 6×6 garden to place it. Completing a full row or column clears it
+for **+250 points per line** and a reward from the family that dominates
+the cleared cells. A block you do not want can be discarded for **+30
+points**.
+
+| Family | Colour | What its cells do | Line-clear reward |
+|---|---|---|---|
+| Flame | Red | Stronger shots (damage +1 per 5 cells) and a faster fire rate | +1 damage per line |
+| Wave | Blue | More max hearts (3 → 5) and longer invincibility after a hit | +1 shield per line (absorbs a hit) |
+| Leaf | Green | Wider gem-magnet radius | Heal hearts |
+| Star | Yellow | Score multiplier `1 + 0.05 × yellow cells` | +150 points per line |
+| Seeker | Purple | Homing shots (one level per 5 cells) | +1 homing level per line |
+
 ## Scoring (deterministic, identical on client and server)
 
 The whole formula — nothing else adds or multiplies points, ever:
@@ -96,11 +210,6 @@ The game-over card breaks the total into exactly these five lines, which
 always sum to the total: **kill points + gem points + garden bonuses +
 distance points + near-miss points**.
 
-- No install, no account, no personal data. Desktop, tablet and mobile.
-- UI in Persian (RTL, default) and English (LTR).
-- Fully playable offline; online, every score is **replayed and recomputed
-  on ArvanCloud Edge** before it is accepted (see *Anti-cheat* below).
-
 ## Quick start (local)
 
 ```sh
@@ -112,27 +221,6 @@ npm start              # dev server on http://localhost:8787
 
 The dev server serves the static game from `public/` and mounts the exact
 production Edge worker under `/api/*`, so local behaviour matches deployment.
-
-## Controls
-
-| Input | Action |
-|---|---|
-| Hold mouse / touch / `Space` | Rise |
-| Release | Fall |
-| Move the mouse (Settings → pointer-follow control) | The orb eases toward the pointer |
-| Tap a block, tap a garden cell | Place the block (level-up screen) |
-| Rotate button or `R` key | Turn the selected block — hover it first to preview the rotated shape as a ghost |
-| Skip button | Trade the selected block for +30 points |
-
-The game screen fills the whole browser viewport; a fullscreen button sits
-in the HUD. The flight is deliberately demanding (heavy momentum, wind
-gusts, narrow caves) but always fair: a collision radius smaller than the
-drawn orb, 3 hearts, a wind cap that preserves control authority, and the
-Power Garden explains itself in plain words: every block is labelled with
-its effect, hovering a placement previews any row/column it would complete
-together with the exact bonus, hovering Rotate ghosts the after-rotation
-footprint, and the first level-up shows a three-step hint that never
-appears again.
 
 ## How it works
 
@@ -162,6 +250,7 @@ scripts/
   build-deploy.mjs Builds the single-app deploy bundle
 tests/             node:test suite + bots that play the game end-to-end
 docs/              API.md, DEPLOYMENT.md, DATABASE.md
+assets/            banner.jpg + screenshots used in this README
 ```
 
 ## Anti-cheat: scores are verified, never trusted
@@ -240,6 +329,34 @@ steps, [docs/API.md](docs/API.md) for the API contract, and
 (Arvan Edge has no built-in database in its documented runtime, so scores
 persist through a small KV-over-REST adapter; a clearly-labelled in-memory
 adapter covers local development only).
+
+The deployable artifact is `edge/worker.deploy.js` — one file, statics +
+API, built with `npm run build:deploy`. It is attached to every
+[release](https://github.com/Mohammad-Hasan-Kaman/wave-rider/releases).
+
+## Tech stack
+
+- **Game:** vanilla JavaScript (ES modules), Canvas 2D, WebAudio — no
+  frameworks, no build step for the game itself.
+- **Server:** Node.js, standard library only — no dependencies at all.
+  The shared simulation core (`js/core.js`) is pure: no DOM, no fetch,
+  no `Math.random`, a fixed 60-tick step, so the client and the edge
+  worker can never disagree about a run.
+- **Edge:** ArvanCloud Edge Computing — one isolate serves the page and
+  the API (`edge/worker.deploy.js`).
+- **Storage:** wr-kv, a small KV-over-REST service (Node stdlib, one JSON
+  file per key, atomic writes, Bearer auth) behind `https://mhkaman.com/wr-kv/`.
+- **Tests:** `node:test`, 63 tests, including bots that play the game
+  end to end (`npm test`).
+
+## Author
+
+**Mohammad Hasan Kaman** — full-stack developer (Python, C#, Django /
+FastAPI, AI applications, desktop and secure systems).
+
+- Website: https://mhkaman.com
+- GitHub: https://github.com/Mohammad-Hasan-Kaman
+- Email: mohammadhasankaman@gmail.com
 
 ## License
 
